@@ -99,7 +99,6 @@ class TransaksiController extends Controller
         }
     }
 
-    // Daftar transaksi dan halaman progress memakai data yang sama dengan tampilan berbeda.
     private function daftar(string $view, string $judul, string $aktif): void
     {
         Auth::wajibLogin();

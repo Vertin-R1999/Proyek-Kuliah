@@ -19,7 +19,6 @@ class PelangganRepository extends Repository
             && preg_match('/^(08\d{8,11}|62\d{9,12})$/', preg_replace('/\D/', '', $no)) === 1;
     }
 
-    // $noWa kosong = semua pelanggan. Bila diisi, cari No WA yang memuat angka tsb (0812 dan +62812 dianggap sama).
     public function semua(string $noWa = ''): array
     {
         if ($noWa === '') {

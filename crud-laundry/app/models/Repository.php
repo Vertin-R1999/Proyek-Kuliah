@@ -20,7 +20,6 @@ abstract class Repository
 
     protected static function galat(PDOException $e, string $pesanDuplikat = 'Data sudah ada atau masih dipakai.'): RuntimeException
     {
-        // SQLSTATE 23000 = pelanggaran UNIQUE atau foreign key.
         if ($e->getCode() === '23000') {
             return new RuntimeException($pesanDuplikat);
         }

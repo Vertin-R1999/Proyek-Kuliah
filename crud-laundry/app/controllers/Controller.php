@@ -40,8 +40,6 @@ abstract class Controller
         }
     }
 
-    // Alamat daftar tujuan setelah suatu aksi: halaman asal (hanya yang dikenal), kata kunci
-    // pencarian (param "cari"), dan pesan galat bila ada. Param dibaca dari POST dulu, lalu GET.
     protected function tujuan(string $bawaan, ?string $error = null): string
     {
         $param = function (string $k): string {

@@ -31,7 +31,6 @@ class LayananRepository extends Repository
         $this->q('DELETE FROM layanan WHERE id_layanan = ?', [$id], 'Layanan tidak bisa dihapus karena sudah dipakai transaksi.');
     }
 
-    // Transaksi lama menyimpan tarif sendiri (detail_transaksi.tarif_per_kg), jadi mengubah tarif tidak mengubah riwayat.
     private function bersihkan(array $d): array
     {
         $nama  = trim((string) ($d['nama_layanan'] ?? ''));

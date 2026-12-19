@@ -5,7 +5,6 @@ class UserRepository extends Repository
 {
     public function login(string $username, string $password): ?array
     {
-        // shortcut: password disimpan teks biasa (proyek kuliah), ganti ke password_hash/password_verify bila dipakai sungguhan.
         $u = $this->q('SELECT id_admin, username, password FROM `user` WHERE username = ?', [trim($username)])->fetch();
         return $u && hash_equals($u['password'], $password) ? $u : null;
     }

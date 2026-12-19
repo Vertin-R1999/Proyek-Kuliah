@@ -6,10 +6,7 @@ class TransaksiRepository extends Repository
     public const STATUS = ['baru_diterima', 'diproses', 'belum_diambil', 'sudah_diambil'];
     public const METODE = ['tunai', 'qris'];
 
-    /**
-     * $pelanggan: no_wa, nama, alamat, gender. Pelanggan baru otomatis dibuat bila no_wa belum ada.
-     * $items: daftar [id_layanan, berat_kg (kosong = 1), catatan]. Harga selalu diambil dari tabel layanan.
-     */
+    //$pelanggan: no_wa, nama, alamat, gender. Pelanggan baru otomatis dibuat bila no_wa belum ada
     public function buat(int $idAdmin, array $pelanggan, array $items, string $metode, ?string $tanggalMasuk = null): int
     {
         $tanggal = $tanggalMasuk ?: date('Y-m-d');
@@ -77,7 +74,6 @@ class TransaksiRepository extends Repository
         }
     }
 
-    // $noWa kosong = semua transaksi. Bila diisi, hanya transaksi pelanggan yang No WA-nya memuat angka tsb.
     public function semua(string $noWa = ''): array
     {
         $where  = '';
@@ -179,7 +175,6 @@ class TransaksiRepository extends Repository
         )->fetch();
     }
 
-    // Halaman publik: hanya data progres, tanpa nama atau alamat.
     public function progressPelanggan(string $noWa): array
     {
         $noWa = PelangganRepository::normalisasiWa($noWa);
